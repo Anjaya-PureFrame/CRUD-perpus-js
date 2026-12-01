@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Buku</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/buku">Perpustakaan</a>
+    <div class="navbar-nav">
+      <a class="nav-link active" href="/buku">Buku</a>
+      <a class="nav-link" href="/peminjaman">Peminjaman</a>
+    </div>
+  </div>
+</nav>
+<main class="container">
+  <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Data Buku</h3>
+    <a href="/buku/tambah" class="btn btn-success">+ Tambah Buku</a>
+  </div>
+
+  <form method="get" class="mb-3">
+    <div class="input-group">
+      <input type="text" name="q" class="form-control" placeholder="Cari judul / pengarang..." value="<%= q %>">
+      <button class="btn btn-outline-secondary">Cari</button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th><th>Judul</th><th>Pengarang</th><th>Penerbit</th>
+        <th>Tahun</th><th>Stok</th><th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% buku.forEach(b => { %>
+        <tr>
+          <td><%= b.id_buku %></td>
+          <td><%= b.judul %></td>
+          <td><%= b.pengarang %></td>
+          <td><%= b.penerbit || '-' %></td>
+          <td><%= b.tahun_terbit || '-' %></td>
+          <td><%= b.stok %></td>
+          <td>
+            <a href="/buku/edit/<%= b.id_buku %>" class="btn btn-sm btn-warning">Edit</a>
+            <form action="/buku/hapus/<%= b.id_buku %>" method="post" class="d-inline" onsubmit="return confirm('Hapus buku ini?')">
+              <button class="btn btn-sm btn-danger">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (buku.length === 0) { %>
+        <tr><td colspan="7" class="text-center">Data tidak ditemukan</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
